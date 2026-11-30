@@ -75,13 +75,15 @@ const MENU = [
     portions: 10,
     image: 'img/saoto.jpg',
     origin: 'Javaanse keuken · 1890',
-    desc: 'Een volle maaltijdsoep: heldere, kruidige kippensoep met kip, taugé, gebakken aardappel en ei. Met witte rijst; sambal, ketjap en gebakken uitjes apart.',
+    desc: 'Een volle maaltijdsoep: heldere, kruidige kippensoep met kip, taugé, gebakken aardappel en ei. Met witte rijst; sambal, ketjap en gebakken uitjes apart. Iets liever niet erin? Zet het bij je opmerking; de prijs blijft gelijk. Extra\'s gaan in een apart bakje.',
     story: 'Op 9 augustus 1890 kwamen de eerste Javaanse contractarbeiders aan in Suriname. Uit hun soto ayam groeide saoto, met Surinaamse ingrediënten. Nu is het de soep van heel Suriname.',
     allergens: 'Ei, gluten, selderij. Ketjap en gebakken uitjes (apart, optioneel): soja, gluten',
     variants: [{ id: 'std', name: 'met rijst', price: 10.5 }],
     extras: [
-      { id: 'vulling', name: 'Extra vulling', hint: 'kip, taugé en gebakken aardappel', price: 3.0 },
-      { id: 'ei', name: 'Extra ei', price: 1.5 },
+      { id: 'vulling', name: 'Extra vulling', hint: 'gebakken aardappel, vermicelli en gebakken uitjes', price: 2.5 },
+      { id: 'kip', name: 'Extra kipfilet', price: 2.0 },
+      { id: 'tauge', name: 'Extra taugé', price: 0.95 },
+      { id: 'ei', name: 'Extra ei', price: 1.25 },
       { id: 'rijst', name: 'Extra rijst', price: 1.5 }
     ]
   }
