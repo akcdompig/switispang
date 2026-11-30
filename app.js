@@ -25,12 +25,12 @@ const CONFIG = {
   payOnline: true,
 
   drop: {
-    label: 'Zaterdag 28 november',
-    dayShort: 'zaterdag',
-    deadline: '2026-11-27T17:00:00+01:00', // bestellen sluit
-    deadlineLabel: 'vrijdag 27 november, 17:00'
+    label: 'Woensdag 2 december',
+    dayShort: 'woensdag',
+    deadline: '2026-12-01T17:00:00+01:00', // bestellen sluit
+    deadlineLabel: 'dinsdag 1 december, 17:00'
   },
-  next: 'Woensdag 2 december: menu volgt zaterdagavond op Instagram.',
+  next: 'Het menu van zaterdag 5 december volgt op Instagram.',
 
   pickup: {
     area: 'Almere-Buiten',
@@ -56,29 +56,32 @@ const CONFIG = {
 // De teller telt per bestelling; houd zelf bij hoeveel er via WhatsApp binnen zijn.
 const MENU = [
   {
-    id: 'bamikip',
-    name: 'Bami kip',
+    id: 'chinesekip',
+    name: 'Chinese kip met rijst',
     portions: 10,
-    image: 'img/bamikip.jpg',
-    origin: 'Chinees-Surinaamse keuken · oso nyan',
-    desc: 'Bami met mals gestoofde kip. Komkommer in azijn met ui en sambal apart erbij. Groente erbij kan, laat het weten bij je bestelling.',
-    story: 'Bami kwam met de Chinese migranten naar Suriname en hoort er allang bij op tafel. Wij maken hem met gestoofde kip, zoals we hem thuis eten.',
+    image: 'img/chinesekip.jpg',
+    origin: 'Chinees-Surinaamse keuken · met een Creoolse bijgerecht',
+    desc: 'Rijst met Chinese kip in een hartige saus, kort gebakken amsoi en drie stukken gebakken rijpe banaan.',
+    story: 'Chinese contractarbeiders kwamen vanaf het midden van de 19e eeuw naar Suriname en namen hun manier van koken mee: kip in een hartige saus en amsoi, kort gebakken. De gebakken rijpe banaan komt van de Creoolse tafel. Zo staan Chinese en Creoolse keuken samen op één bord, met rijst als basis.',
     allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [{ id: 'std', name: 'met gestoofde kip', price: 14.95 }],
-    extras: []
+    variants: [{ id: 'std', name: 'met rijst', price: 14.95 }],
+    extras: [
+      { id: 'rijst', name: 'Extra rijst', price: 1.5 }
+    ]
   },
   {
-    id: 'bruinebonen',
-    name: 'Bruine bonen',
+    id: 'saoto',
+    name: 'Saoto',
     portions: 10,
-    image: 'img/bruinebonen.jpg',
-    origin: 'Creoolse keuken · oso nyan',
-    desc: 'Langzaam gestoofde bruine bonen, romig en vol smaak, met mals gestoofde kip en witte rijst. Komkommer in azijn met ui en peper apart erbij.',
-    story: 'Bruine bonen met rijst is in Suriname echt thuiseten: een grote pan op het vuur die de hele familie samenbrengt.',
-    allergens: 'Selderij',
-    variants: [{ id: 'std', name: 'met gestoofde kip en rijst', price: 14.95 }],
+    image: 'img/saoto.jpg',
+    origin: 'Javaanse keuken · 1890',
+    desc: 'Een volle maaltijdsoep: heldere, kruidige kippensoep met kip, taugé, gebakken aardappel en ei. Met witte rijst; sambal, ketjap en gebakken uitjes apart.',
+    story: 'Op 9 augustus 1890 kwamen de eerste Javaanse contractarbeiders aan in Suriname. Uit hun soto ayam groeide saoto, met Surinaamse ingrediënten. Nu is het de soep van heel Suriname.',
+    allergens: 'Ei, gluten, selderij. Ketjap en gebakken uitjes (apart, optioneel): soja, gluten',
+    variants: [{ id: 'std', name: 'met rijst', price: 10.5 }],
     extras: [
-      { id: 'zoutvlees', name: 'Zoutvlees erbij', price: 1.5 },
+      { id: 'vulling', name: 'Extra vulling', hint: 'kip, taugé en gebakken aardappel', price: 3.0 },
+      { id: 'ei', name: 'Extra ei', price: 1.5 },
       { id: 'rijst', name: 'Extra rijst', price: 1.5 }
     ]
   }
