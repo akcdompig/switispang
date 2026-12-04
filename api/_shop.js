@@ -21,6 +21,7 @@ function priceOrder(body, opts = {}) {
   const all = [...MENU, ...DRINKS];
   if (!body || !Array.isArray(body.cart) || !body.cart.length) throw new Error('Je winkelmand is leeg.');
   if (body.cart.length > 30) throw new Error('Te veel regels in je bestelling.');
+  if (CONFIG.pause) throw new Error(CONFIG.pause.text);
   if (Date.now() > new Date(CONFIG.drop.deadline).getTime()) throw new Error('De bestellijn voor deze ronde is gesloten.');
   // Op de echte site pas bestellen vanaf het openingstijdstip; op de acceptatieversie altijd.
   if (opts.prod && !CONFIG.orderingOpen && CONFIG.orderingOpenAt && Date.now() < new Date(CONFIG.orderingOpenAt).getTime()) throw new Error('De bestellijn is nog niet open. Tot zo!');

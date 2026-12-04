@@ -32,6 +32,13 @@ const CONFIG = {
   },
   next: 'Het menu van zaterdag 5 december volgt op Instagram.',
 
+  // Tijdelijk dicht (storing, vakantie, ...): zet hier een tekst en de hele site sluit voor bestellingen, ook op de server.
+  // Weer open? Zet pause op null.
+  pause: {
+    title: 'Bestellen is tijdelijk gesloten',
+    text: 'Door een storing kunnen we de bestellingen voor zaterdag 5 december helaas niet aannemen. Volgende week zijn we weer open. Onze excuses voor het ongemak. Volg ons op Instagram en in de WhatsApp-community, dan hoor je het als eerste.'
+  },
+
   pickup: {
     area: 'Almere-Buiten',
     slots: ['17:00', '17:30', '18:00', '18:30', '19:00', '19:30']
@@ -140,7 +147,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 
 function isSoon() { return !(CONFIG.orderingOpen || ACC || (CONFIG.orderingOpenAt && Date.now() >= new Date(CONFIG.orderingOpenAt).getTime())); }
 function isClosed() {
-  return isSoon() || Date.now() > new Date(CONFIG.drop.deadline).getTime();
+  return !!CONFIG.pause || isSoon() || Date.now() > new Date(CONFIG.drop.deadline).getTime();
 }
 
 function extraAllowed(e, variantId) { return !e.only || e.only.includes(variantId); }
@@ -203,22 +210,38 @@ function deliveryProblem() {
 }
 
 /* ---------- hero board + countdown ---------- */
+function renderPause() {
+  const p = CONFIG.pause;
+  let el = document.getElementById('pauseBanner');
+  if (!p) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'pauseBanner';
+    el.setAttribute('role', 'alert');
+    el.style.cssText = 'background:#e0ae42;color:#2a160c;padding:18px 20px;text-align:center;font-family:inherit;line-height:1.5;position:relative;z-index:50';
+    document.body.insertBefore(el, document.body.firstChild);
+  }
+  el.innerHTML = `<strong style="display:block;font-size:1.2em;margin-bottom:4px">${esc(p.title)}</strong><span style="display:block;max-width:720px;margin:0 auto">${esc(p.text)}</span>`;
+}
 function renderBoard() {
-  $('dropDate').textContent = CONFIG.drop.label;
+  renderPause();
+  document.querySelectorAll('[data-openline]').forEach(n => { n.hidden = !!CONFIG.pause; });
+  $('dropDate').textContent = CONFIG.pause ? 'Tijdelijk gesloten' : CONFIG.drop.label;
   $('boardList').innerHTML = MENU.map(d => {
     const own = d.variants.filter(v => v.portions).map(v => ` · ${v.portions} ${v.unit || 'stuks'}`).join('');
     return `<li><span class="board-item-name">${d.name}${d.fixed ? ' <small>(altijd)</small>' : ''}</span><span class="board-item-stock ${d.soldOut ? 'out' : ''}">${d.soldOut ? 'Uitverkocht' : `${d.variants.length > 1 ? 'vanaf ' : ''}${money(Math.min(...d.variants.map(v => v.price)))}`}</span></li>`;
   }).join('');
-  $('deadlineLabel').textContent = isSoon() ? 'Bestellen opent binnenkort. Volg ons op Instagram en WhatsApp.' : isClosed() ? 'Bestellen is gesloten voor deze ronde' : (new Date(CONFIG.drop.deadline).getTime() - Date.now() < 3600e3 ? `🔥 Bijna uitverkocht · laatste kans, bestellen sluit ${CONFIG.drop.deadlineLabel}` : `Bestellen sluit ${CONFIG.drop.deadlineLabel}`);
+  $('deadlineLabel').textContent = CONFIG.pause ? 'Bestellen is tijdelijk gesloten. Volgende week zijn we weer open.' : isSoon() ? 'Bestellen opent binnenkort. Volg ons op Instagram en WhatsApp.' : isClosed() ? 'Bestellen is gesloten voor deze ronde' : (new Date(CONFIG.drop.deadline).getTime() - Date.now() < 3600e3 ? `🔥 Bijna uitverkocht · laatste kans, bestellen sluit ${CONFIG.drop.deadlineLabel}` : `Bestellen sluit ${CONFIG.drop.deadlineLabel}`);
   document.querySelectorAll('[data-deadline]').forEach(n => { n.textContent = CONFIG.drop.deadlineLabel; });
   document.querySelectorAll('[data-droplabel]').forEach(n => { n.textContent = CONFIG.drop.label; });
   $('nextDrop').textContent = CONFIG.next;
-  $('statusText').textContent = isSoon() ? 'Bestellen opent binnenkort' : isClosed() ? 'Bestellen gesloten' : 'Bestellen open';
+  $('statusText').textContent = CONFIG.pause ? 'Tijdelijk gesloten' : isSoon() ? 'Bestellen opent binnenkort' : isClosed() ? 'Bestellen gesloten' : 'Bestellen open';
   $('statusDot').classList.toggle('off', isClosed());
 }
 
 function renderCountdown() {
   const el = $('countdown');
+  if (CONFIG.pause) { el.innerHTML = '<div class="box"><strong>Gesloten</strong><span>tijdelijk</span></div>'; return; }
   if (isSoon()) { el.innerHTML = '<div class="box"><strong>Binnenkort</strong><span>bestellen open</span></div>'; return; }
   const diff = Math.max(0, Math.floor((new Date(CONFIG.drop.deadline).getTime() - Date.now()) / 1000));
   if (!diff) { el.innerHTML = '<div class="box"><strong>Gesloten</strong><span>deze ronde</span></div>'; return; }
