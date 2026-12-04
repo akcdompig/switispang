@@ -783,3 +783,5 @@ body.prelaunch { overflow: hidden; }
 .pay-status .big { font-size: 3rem; display: block; margin-bottom: 12px; }
 .pay-status pre { text-align: left; white-space: pre-wrap; background: rgba(255,255,255,.04); border: 1px solid rgba(224,174,66,.25); border-radius: 14px; padding: 16px; margin: 20px auto; max-width: 520px; font: 0.9rem/1.5 Manrope, sans-serif; color: var(--muted); }
 .pay-status .checkout-btn { max-width: 420px; margin: 10px auto 0; display: block; }
+
+[hidden] { display: none !important; }

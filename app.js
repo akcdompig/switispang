@@ -212,6 +212,9 @@ function deliveryProblem() {
 /* ---------- hero board + countdown ---------- */
 function renderPause() {
   const p = CONFIG.pause;
+  // Zolang we dicht zijn: het weekmenu, de drankjes en de bestelknoppen verbergen.
+  ['.hero-card', '#menuGrid', '#nextDrop', '.drinks-wrap', '#menu .section-head'].forEach(q => { const n = document.querySelector(q); if (n) n.hidden = !!p; });
+  document.querySelectorAll('a.btn.primary[href="#menu"]').forEach(n => { n.hidden = !!p; });
   let el = document.getElementById('pauseBanner');
   if (!p) { if (el) el.remove(); return; }
   if (!el) {
