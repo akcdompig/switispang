@@ -35,9 +35,10 @@ const CONFIG = {
   // Tijdelijk dicht (storing, vakantie, ...): zet hier een tekst en de hele site sluit voor bestellingen, ook op de server.
   // Weer open? Zet pause op null.
   pause: {
-    title: 'Bestellen is tijdelijk gesloten',
-    text: 'Door een storing kunnen we de bestellingen voor zaterdag 5 december helaas niet aannemen. Volgende week zijn we weer open. Onze excuses voor het ongemak. Volg ons op Instagram en in de WhatsApp-community, dan hoor je het als eerste.'
+    title: 'Woensdag zijn we dicht. Zaterdag leveren we weer!',
+    text: 'Woensdag 9 december zijn we even dicht. Zaterdag 12 december leveren we weer. Het menu komt op tijd op de site te staan, en dan kun je weer bestellen. Volg ons op Instagram en in de WhatsApp-community, dan hoor je het als eerste.'
   },
+
 
   pickup: {
     area: 'Almere-Buiten',
@@ -234,7 +235,7 @@ function renderBoard() {
     const own = d.variants.filter(v => v.portions).map(v => ` · ${v.portions} ${v.unit || 'stuks'}`).join('');
     return `<li><span class="board-item-name">${d.name}${d.fixed ? ' <small>(altijd)</small>' : ''}</span><span class="board-item-stock ${d.soldOut ? 'out' : ''}">${d.soldOut ? 'Uitverkocht' : `${d.variants.length > 1 ? 'vanaf ' : ''}${money(Math.min(...d.variants.map(v => v.price)))}`}</span></li>`;
   }).join('');
-  $('deadlineLabel').textContent = CONFIG.pause ? 'Bestellen is tijdelijk gesloten. Volgende week zijn we weer open.' : isSoon() ? 'Bestellen opent binnenkort. Volg ons op Instagram en WhatsApp.' : isClosed() ? 'Bestellen is gesloten voor deze ronde' : (new Date(CONFIG.drop.deadline).getTime() - Date.now() < 3600e3 ? `🔥 Bijna uitverkocht · laatste kans, bestellen sluit ${CONFIG.drop.deadlineLabel}` : `Bestellen sluit ${CONFIG.drop.deadlineLabel}`);
+  $('deadlineLabel').textContent = CONFIG.pause ? 'Bestellen is even gesloten. Zaterdag 12 december leveren we weer.' : isSoon() ? 'Bestellen opent binnenkort. Volg ons op Instagram en WhatsApp.' : isClosed() ? 'Bestellen is gesloten voor deze ronde' : (new Date(CONFIG.drop.deadline).getTime() - Date.now() < 3600e3 ? `🔥 Bijna uitverkocht · laatste kans, bestellen sluit ${CONFIG.drop.deadlineLabel}` : `Bestellen sluit ${CONFIG.drop.deadlineLabel}`);
   document.querySelectorAll('[data-deadline]').forEach(n => { n.textContent = CONFIG.drop.deadlineLabel; });
   document.querySelectorAll('[data-droplabel]').forEach(n => { n.textContent = CONFIG.drop.label; });
   $('nextDrop').textContent = CONFIG.next;
