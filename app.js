@@ -25,19 +25,16 @@ const CONFIG = {
   payOnline: true,
 
   drop: {
-    label: 'Woensdag 2 december',
-    dayShort: 'woensdag',
-    deadline: '2026-12-01T17:00:00+01:00', // bestellen sluit
-    deadlineLabel: 'dinsdag 1 december, 17:00'
+    label: 'Zaterdag 12 december',
+    dayShort: 'zaterdag',
+    deadline: '2026-12-12T12:00:00+01:00', // bestellen sluit
+    deadlineLabel: 'zaterdag 12 december, 12:00'
   },
-  next: 'Het menu van zaterdag 5 december volgt op Instagram.',
+  next: 'Het menu van woensdag 16 december volgt op Instagram.',
 
   // Tijdelijk dicht (storing, vakantie, ...): zet hier een tekst en de hele site sluit voor bestellingen, ook op de server.
   // Weer open? Zet pause op null.
-  pause: {
-    title: 'Woensdag zijn we dicht. Zaterdag leveren we weer!',
-    text: 'Woensdag 9 december zijn we even dicht. Zaterdag 12 december leveren we weer. Het menu komt op tijd op de site te staan, en dan kun je weer bestellen. Volg ons op Instagram en in de WhatsApp-community, dan hoor je het als eerste.'
-  },
+  pause: null,
 
 
   pickup: {
@@ -64,36 +61,31 @@ const CONFIG = {
 // De teller telt per bestelling; houd zelf bij hoeveel er via WhatsApp binnen zijn.
 const MENU = [
   {
-    id: 'chinesekip',
-    name: 'Chinese kip met rijst',
+    id: 'bamikip',
+    name: 'Bami kip',
     portions: 10,
-    image: 'img/chinesekip.jpg',
-    origin: 'Chinees-Surinaamse keuken · met een Creoolse bijgerecht',
-    desc: 'Rijst met Chinese kip in een hartige saus, kort gebakken amsoi en drie stukken gebakken rijpe banaan.',
-    story: 'Chinese contractarbeiders kwamen vanaf het midden van de 19e eeuw naar Suriname en namen hun manier van koken mee: kip in een hartige saus en amsoi, kort gebakken. De gebakken rijpe banaan komt van de Creoolse tafel. Zo staan Chinese en Creoolse keuken samen op één bord, met rijst als basis.',
+    image: 'img/bamikip.jpg',
+    origin: 'Chinees-Surinaamse keuken · oso nyan',
+    desc: 'Bami met mals gestoofde kip. Komkommer in azijn met ui en sambal apart erbij. Zin in meer kip? Kies Bami kip extra: dan krijg je een paar stukken kip extra, apart in een tweede bakje.',
+    story: 'Bami kwam met de Chinese migranten naar Suriname en hoort er allang bij op tafel. Wij maken hem met gestoofde kip, zoals we hem thuis eten.',
     allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [{ id: 'std', name: 'met rijst', price: 14.95 }],
-    extras: [
-      { id: 'rijst', name: 'Extra rijst', price: 1.5 }
-    ]
+    variants: [
+      { id: 'std', name: 'Bami kip', cart: 'Bami kip', hint: 'bami en kip samen in één bak', price: 14.95 },
+      { id: 'extra', name: 'Bami kip extra', cart: 'Bami kip extra (extra kip apart)', hint: 'met extra kip, apart in een tweede bakje', price: 16.95 }
+    ],
+    extras: []
   },
   {
-    id: 'saoto',
-    name: 'Saoto',
+    id: 'okersoep',
+    name: 'Okersoep',
     portions: 10,
-    image: 'img/saoto.jpg',
-    origin: 'Javaanse keuken · 1890',
-    desc: 'Een volle maaltijdsoep: heldere, kruidige kippensoep met kip, taugé, gebakken aardappel en ei. Met witte rijst; sambal, ketjap en gebakken uitjes apart. Iets liever niet erin? Zet het bij je opmerking; de prijs blijft gelijk. Extra\'s gaan in een apart bakje.',
-    story: 'Op 9 augustus 1890 kwamen de eerste Javaanse contractarbeiders aan in Suriname. Uit hun soto ayam groeide saoto, met Surinaamse ingrediënten. Nu is het de soep van heel Suriname.',
-    allergens: 'Ei, gluten, selderij. Ketjap en gebakken uitjes (apart, optioneel): soja, gluten',
-    variants: [{ id: 'std', name: 'met rijst', price: 10.5 }],
-    extras: [
-      { id: 'vulling', name: 'Extra vulling', hint: 'gebakken aardappel, vermicelli en gebakken uitjes', price: 2.5 },
-      { id: 'kip', name: 'Extra kipfilet', price: 2.0 },
-      { id: 'tauge', name: 'Extra taugé', price: 0.95 },
-      { id: 'ei', name: 'Extra ei', price: 1.25 },
-      { id: 'rijst', name: 'Extra rijst', price: 1.5 }
-    ]
+    image: 'img/okersoep.jpg',
+    origin: 'Creoolse keuken · oso nyan',
+    desc: 'Een stevige maaltijdsoep met oker, traditioneel gemaakt zoals thuis. Met witte rijst.',
+    story: 'Oker (okra) kwam met tot slaaf gemaakte Afrikanen uit West-Afrika naar Suriname. In de Creoolse keuken groeide er deze volle soep uit, die je in Suriname eet met witte rijst. Een pan die de familie samenbrengt.',
+    allergens: 'Vraag het ons even via 06 24 58 48 54',
+    variants: [{ id: 'std', name: 'met rijst', price: 15 }],
+    extras: []
   }
 ];
 
@@ -105,7 +97,7 @@ const DRINKS = [
 ];
 
 const COMING = [
-  { name: 'Okersoep', image: 'img/okersoep.jpg' },
+  { name: 'Chinese tayersoep', image: 'img/tayersoep.jpg' },
   { name: 'Bravoe', image: 'img/bravoe.jpg' }
 ];
 
