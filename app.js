@@ -66,14 +66,13 @@ const MENU = [
     portions: 10,
     image: 'img/bami.jpg',
     origin: 'Chinees-Surinaamse keuken · oso nyan',
-    desc: 'Bami met mals gestoofde kip. Komkommer in azijn met ui en sambal apart erbij. Zin in meer kip? Kies Bami kip extra: dan krijg je een paar stukken kip extra, apart in een tweede bakje.',
+    desc: 'Bami met mals gestoofde kip, samen in één bak. Komkommer in azijn met ui en sambal apart erbij. Zin in meer kip? Vink extra kip aan: dan krijg je een paar stukken kip extra, apart in een tweede bakje.',
     story: 'Bami kwam met de Chinese migranten naar Suriname en hoort er allang bij op tafel. Wij maken hem met gestoofde kip, zoals we hem thuis eten.',
     allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [
-      { id: 'std', name: 'Bami kip', cart: 'Bami kip', hint: 'bami en kip samen in één bak', price: 14.95 },
-      { id: 'extra', name: 'Bami kip extra', cart: 'Bami kip extra (extra kip apart)', hint: 'met extra kip, apart in een tweede bakje', price: 16.95 }
-    ],
-    extras: []
+    variants: [{ id: 'std', name: '', cart: 'Bami kip', price: 14.95 }],
+    extras: [
+      { id: 'kip', name: 'Extra kip', hint: 'een paar stukken kip extra, apart in een tweede bakje', cart: '+ extra kip (apart bakje)', price: 2.0 }
+    ]
   },
   {
     id: 'okersoep',
@@ -81,14 +80,14 @@ const MENU = [
     portions: 10,
     image: 'img/okersoep.jpg',
     origin: 'Creoolse keuken · oso nyan',
-    desc: 'Een stevige maaltijdsoep met oker, kip en zoutvlees, traditioneel gemaakt zoals thuis. Met witte rijst. Liever zonder zoutvlees? Kies het hieronder, de prijs blijft gelijk.',
+    desc: 'Een stevige maaltijdsoep met oker, kip en zoutvlees, traditioneel gemaakt zoals thuis. Met witte rijst. Eet je liever zonder zoutvlees? Vink het hieronder aan.',
     story: 'Oker (okra) kwam met tot slaaf gemaakte Afrikanen uit West-Afrika naar Suriname. In de Creoolse keuken groeide er deze volle soep uit, die je in Suriname eet met witte rijst. Een pan die de familie samenbrengt.',
     allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [
-      { id: 'std', name: 'Met kip en zoutvlees', cart: 'Okersoep met kip en zoutvlees', price: 15 },
-      { id: 'zonder', name: 'Zonder zoutvlees', cart: 'Okersoep zonder zoutvlees', hint: 'alleen kip', price: 15 }
-    ],
-    extras: []
+    variants: [{ id: 'std', name: '', cart: 'Okersoep', price: 15 }],
+    extras: [
+      { id: 'zonderzoutvlees', name: 'Zonder zoutvlees', hint: 'alleen kip, de prijs blijft €15', cart: '(zonder zoutvlees)', price: 0 },
+      { id: 'rijst', name: 'Extra rijst', price: 1.5 }
+    ]
   }
 ];
 
@@ -268,7 +267,7 @@ function dishCard(d, closed) {
               <label class="choice-opt ${v.soldOut ? 'disabled' : ''}"><input type="radio" name="var-${d.id}" value="${v.id}" ${v.id === firstOk ? 'checked' : ''} ${v.soldOut ? 'disabled' : ''}/><span>${v.name.replace(/^met /, '')}${v.soldOut ? '<small class="opt-hint">uitverkocht</small>' : v.hint ? `<small class="opt-hint">${v.hint}</small>` : ''}</span><b>${money(v.price)}</b></label>`).join('')}
           </div>` : ''}
         ${d.extras.map(e => `
-          <label class="choice-opt extra" ${e.only ? `data-only="${e.only.join(',')}"` : ''}><input type="checkbox" name="ex-${d.id}" value="${e.id}"/><span>${e.name}${e.hint ? `<small class="opt-hint">${e.hint}</small>` : ''}</span><b>+${money(e.price)}</b></label>`).join('')}
+          <label class="choice-opt extra" ${e.only ? `data-only="${e.only.join(',')}"` : ''}><input type="checkbox" name="ex-${d.id}" value="${e.id}"/><span>${e.name}${e.hint ? `<small class="opt-hint">${e.hint}</small>` : ''}</span><b>${e.price ? '+' + money(e.price) : ''}</b></label>`).join('')}
         <div class="dish-actions">
           ${closed ? `<button class="waitlist-btn" disabled>${isSoon() ? 'Bestellen opent binnenkort' : 'Bestellen gesloten'}</button>` : d.soldOut ? '<button class="waitlist-btn" disabled>Uitverkocht</button>' : `
           <div class="qty-picker">
