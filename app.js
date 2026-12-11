@@ -64,7 +64,7 @@ const MENU = [
     id: 'bamikip',
     name: 'Bami kip',
     portions: 10,
-    image: 'img/bamikip.jpg',
+    image: 'img/bami.jpg',
     origin: 'Chinees-Surinaamse keuken · oso nyan',
     desc: 'Bami met mals gestoofde kip. Komkommer in azijn met ui en sambal apart erbij. Zin in meer kip? Kies Bami kip extra: dan krijg je een paar stukken kip extra, apart in een tweede bakje.',
     story: 'Bami kwam met de Chinese migranten naar Suriname en hoort er allang bij op tafel. Wij maken hem met gestoofde kip, zoals we hem thuis eten.',
