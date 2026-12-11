@@ -81,10 +81,13 @@ const MENU = [
     portions: 10,
     image: 'img/okersoep.jpg',
     origin: 'Creoolse keuken · oso nyan',
-    desc: 'Een stevige maaltijdsoep met oker, kip en zoutvlees, traditioneel gemaakt zoals thuis. Met witte rijst.',
+    desc: 'Een stevige maaltijdsoep met oker, kip en zoutvlees, traditioneel gemaakt zoals thuis. Met witte rijst. Liever zonder zoutvlees? Kies het hieronder, de prijs blijft gelijk.',
     story: 'Oker (okra) kwam met tot slaaf gemaakte Afrikanen uit West-Afrika naar Suriname. In de Creoolse keuken groeide er deze volle soep uit, die je in Suriname eet met witte rijst. Een pan die de familie samenbrengt.',
     allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [{ id: 'std', name: 'met rijst', price: 15 }],
+    variants: [
+      { id: 'std', name: 'Met kip en zoutvlees', cart: 'Okersoep met kip en zoutvlees', price: 15 },
+      { id: 'zonder', name: 'Zonder zoutvlees', cart: 'Okersoep zonder zoutvlees', hint: 'alleen kip', price: 15 }
+    ],
     extras: []
   }
 ];
