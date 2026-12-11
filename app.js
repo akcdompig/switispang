@@ -72,7 +72,7 @@ const MENU = [
     variants: [{ id: 'std', name: '', cart: 'Bami kip', price: 14.95 }],
     extras: [
       { id: 'kip', name: 'Extra kip', hint: 'een paar stukken kip extra, apart in een tweede bakje', cart: '+ extra kip (apart bakje)', price: 2.0 },
-      { id: 'groente', name: 'Extra groente', price: 1.0 }
+      { id: 'groente', name: 'Extra groente', hint: 'sperziebonen', cart: '+ extra groente (sperziebonen)', price: 1.0 }
     ]
   },
   {
