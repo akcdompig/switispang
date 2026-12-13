@@ -34,6 +34,14 @@ async function notifyIfPaid(p) {
   if (meta.notified) return false;
   // Eerst markeren, dan versturen: bij twee gelijktijdige aanroepen is de kans op dubbel klein, en liever 1× te veel dan 0×.
   await mollie('PATCH', `/payments/${p.id}`, { metadata: { ...meta, notified: true } });
+  const { ok } = await announce(p);
+  if (!ok) await mollie('PATCH', `/payments/${p.id}`, { metadata: { ...meta, notified: false } }).catch(() => {});
+  return ok;
+}
+
+// Stuurt de bevestigingsmail en de Telegram-melding voor een betaling. Geeft { ok: Telegram gelukt, mailed: mail gelukt } terug.
+async function announce(p) {
+  const meta = p.metadata || {};
   const amount = '€' + Number(p.amount.value).toFixed(2).replace('.', ',');
   const order = meta.order || '(bestelling niet gevonden, zie Mollie)';
   const test = p.mode === 'test';
@@ -55,8 +63,7 @@ async function notifyIfPaid(p) {
   const ok = await telegram(
     `${test ? '🧪 TEST · ' : ''}🍛 <b>Nieuwe bestelling – betaald ${amount}</b>\n\n${esc(order)}\n\n${meta.email ? '✉️ ' + esc(meta.email) + (mailed ? ' (bevestiging verstuurd)' : '') + '\n' : ''}<i>${esc(p.id)}</i>${warn}`
   ).catch(e => { console.error(e); return false; });
-  if (!ok) await mollie('PATCH', `/payments/${p.id}`, { metadata: { ...meta, notified: false } }).catch(() => {});
-  return ok;
+  return { ok, mailed };
 }
 
-module.exports = { notifyIfPaid };
+module.exports = { notifyIfPaid, announce };
