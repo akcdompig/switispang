@@ -25,12 +25,12 @@ const CONFIG = {
   payOnline: true,
 
   drop: {
-    label: 'Zaterdag 12 december',
-    dayShort: 'zaterdag',
-    deadline: '2026-12-12T12:00:00+01:00', // bestellen sluit
-    deadlineLabel: 'zaterdag 12 december, 12:00'
+    label: 'Woensdag 16 december',
+    dayShort: 'woensdag',
+    deadline: '2026-12-15T17:00:00+01:00', // bestellen sluit
+    deadlineLabel: 'dinsdag 15 december, 17:00'
   },
-  next: 'Het menu van woensdag 16 december volgt op Instagram.',
+  next: 'Het menu van zaterdag 19 december volgt op Instagram.',
 
   // Tijdelijk dicht (storing, vakantie, ...): zet hier een tekst en de hele site sluit voor bestellingen, ook op de server.
   // Weer open? Zet pause op null.
@@ -61,32 +61,32 @@ const CONFIG = {
 // De teller telt per bestelling; houd zelf bij hoeveel er via WhatsApp binnen zijn.
 const MENU = [
   {
-    id: 'bamikip',
-    name: 'Bami kip',
+    id: 'tayersoep',
+    name: 'Chinese tayersoep',
     portions: 10,
-    image: 'img/bami.jpg',
+    image: 'img/tayersoep.jpg',
     origin: 'Chinees-Surinaamse keuken · oso nyan',
-    desc: 'Bami met mals gestoofde kip, samen in één bak. Komkommer in azijn met ui en sambal apart erbij. Zin in meer kip? Vink extra kip aan: dan krijg je een paar stukken kip extra, apart in een tweede bakje.',
-    story: 'Bami kwam met de Chinese migranten naar Suriname en hoort er allang bij op tafel. Wij maken hem met gestoofde kip, zoals we hem thuis eten.',
-    allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [{ id: 'std', name: '', cart: 'Bami kip', price: 14.95 }],
+    desc: 'Romige, hartige maaltijdsoep met kip, tayer en andere aardvruchten, langzaam gekookt zoals thuis. Met witte rijst, sambal apart. Rund erbij kan voor €2.',
+    story: 'Tayer is een knol die in Suriname al generaties in de pot gaat. Wij maken de soep nog precies zoals we hem thuis kregen.',
+    allergens: 'Selderij',
+    variants: [{ id: 'std', name: 'met rijst', price: 15.0 }],
     extras: [
-      { id: 'kip', name: 'Extra kip', hint: 'een paar stukken kip extra, apart in een tweede bakje', cart: '+ extra kip (apart bakje)', price: 2.0 },
-      { id: 'groente', name: 'Extra groente', hint: 'sperziebonen', cart: '+ extra groente (sperziebonen)', price: 1.0 }
+      { id: 'rund', name: 'Rund erbij', price: 2.0 },
+      { id: 'rijst', name: 'Extra rijst', price: 1.5 }
     ]
   },
   {
-    id: 'okersoep',
-    name: 'Okersoep',
+    id: 'bravoe',
+    name: 'Bravoe',
     portions: 10,
-    image: 'img/okersoep.jpg',
-    origin: 'Creoolse keuken · oso nyan',
-    desc: 'Een stevige maaltijdsoep met oker, kip en zoutvlees, traditioneel gemaakt zoals thuis. Met witte rijst. Eet je liever zonder zoutvlees? Vink het hieronder aan.',
-    story: 'Oker (okra) kwam met tot slaaf gemaakte Afrikanen uit West-Afrika naar Suriname. In de Creoolse keuken groeide er deze volle soep uit, die je in Suriname eet met witte rijst. Een pan die de familie samenbrengt.',
-    allergens: 'Vraag het ons even via 06 24 58 48 54',
-    variants: [{ id: 'std', name: '', cart: 'Okersoep', price: 15 }],
+    image: 'img/bravoe.jpg',
+    origin: 'Surinaamse feestsoep · alle volken in één pan',
+    desc: 'Een krachtige maaltijdsoep met rund en gerookte kip, aardvruchten (groene banaan, cassave, zoete aardappel) en groenten (oker), met krontomirki (kokosmelk). Met witte rijst, sambal apart.',
+    story: 'Ala kondre bravoe betekent soep uit alle landen. Alle bevolkingsgroepen van Suriname komen samen in één pan, en daarom eet je hem op nationale feestdagen.',
+    allergens: 'Selderij',
+    variants: [{ id: 'std', name: 'met rijst', price: 15.0 }],
     extras: [
-      { id: 'zonderzoutvlees', name: 'Zonder zoutvlees', hint: 'alleen kip, de prijs blijft €15', cart: '(zonder zoutvlees)', price: 0 },
+      { id: 'antroewa', name: 'Antroewa erbij', hint: 'Surinaamse aubergine, in de soep gekookt', price: 2.0 },
       { id: 'rijst', name: 'Extra rijst', price: 1.5 }
     ]
   }
@@ -100,8 +100,8 @@ const DRINKS = [
 ];
 
 const COMING = [
-  { name: 'Chinese tayersoep', image: 'img/tayersoep.jpg' },
-  { name: 'Bravoe', image: 'img/bravoe.jpg' }
+  { name: 'Gritibana', image: 'img/gritibana.jpg' },
+  { name: 'Bruine bonen', image: 'img/bruinebonen.jpg' }
 ];
 
 // De Switi Spang-keuken: wat er de komende weken langskomt (geen prijzen, wisselt per week).
